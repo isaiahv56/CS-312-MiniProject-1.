@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+
+<section class="edit">
+  <h2>Edit Post</h2>
+  <form action="/posts/<%= post.id %>/edit" method="POST" class="post-form">
+    <label>Author <input name="author" value="<%= post.author %>"></label>
+    <label>Title <input name="title" value="<%= post.title %>"></label>
+    <label>Category
+      <select name="category">
+        <% categories.forEach(cat => { %>
+          <option value="<%= cat %>" <%= post.category===cat ? 'selected' : '' %>><%= cat %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label>Content
+      <textarea name="content" rows="8"><%= post.content %></textarea>
+    </label>
+    <div class="form-actions">
+      <button type="submit">Save changes</button>
+      <a class="btn" href="/">Cancel</a>
+    </div>
+  </form>
+</section>
+
+<%- include('partials/footer') %>

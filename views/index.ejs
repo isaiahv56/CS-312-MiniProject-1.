@@ -1,0 +1,65 @@
+<%- include('partials/header') %>
+
+<section class="create">
+  <h2>Create a new post</h2>
+  <form action="/posts" method="POST" class="post-form">
+    <label>Author <input name="author" placeholder="Your name"></label>
+    <label>Title <input name="title" placeholder="Post title"></label>
+    <label>Category
+      <select name="category">
+        <% categories.forEach(cat => { %>
+          <option value="<%= cat %>"><%= cat %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label>Content
+      <textarea name="content" rows="6" placeholder="Write your post here..."></textarea>
+    </label>
+    <div class="form-actions">
+      <button type="submit">Publish</button>
+    </div>
+  </form>
+</section>
+
+<section class="filter">
+  <form method="GET" action="/">
+    <label>Filter by category:
+      <select name="category" onchange="this.form.submit()">
+        <option value="All" <%= filter==='All' ? 'selected' : '' %>>All</option>
+        <% categories.forEach(cat => { %>
+          <option value="<%= cat %>" <%= filter===cat ? 'selected' : '' %>><%= cat %></option>
+        <% }) %>
+      </select>
+    </label>
+  </form>
+</section>
+
+<section class="posts">
+  <h2>Posts</h2>
+  <% if (posts.length === 0) { %>
+    <p class="muted">No posts yet. Create the first one above!</p>
+  <% } %>
+
+  <% posts.forEach(post => { %>
+    <article class="post-card">
+      <div class="post-meta">
+        <strong class="title"><%= post.title %></strong>
+        <span class="category"><%= post.category %></span>
+      </div>
+      <div class="post-body">
+        <p><%= post.content.replace(/\n/g, '<br>') %></p>
+      </div>
+      <div class="post-footer">
+        <small>By <%= post.author %> • <%= post.createdAt %> <%= post.updatedAt ? '(edited ' + post.updatedAt + ')' : '' %></small>
+        <div class="post-actions">
+          <a class="btn" href="/posts/<%= post.id %>/edit">Edit</a>
+          <form action="/posts/<%= post.id %>/delete" method="POST" onsubmit="return confirm('Delete this post?');" style="display:inline">
+            <button class="btn danger" type="submit">Delete</button>
+          </form>
+        </div>
+      </div>
+    </article>
+  <% }) %>
+</section>
+
+<%- include('partials/footer') %>

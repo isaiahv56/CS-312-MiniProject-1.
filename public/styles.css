@@ -1,0 +1,27 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial; margin:0; background:#f7f8fa; color:#222 }
+.container { max-width:900px; margin:0 auto; padding:18px; }
+.topbar { background:#0b5cff; color:white; padding:14px 0; margin-bottom:12px }
+.topbar h1 { margin:0; font-size:1.4rem; }
+.topbar a { color:white; text-decoration:none }
+.create, .posts, .edit, .filter { background:white; padding:12px; margin-bottom:12px; border-radius:8px; box-shadow:0 1px 3px rgba(0,0,0,0.05) }
+.post-form label { display:block; margin-bottom:10px }
+.post-form input, .post-form textarea, .post-form select { width:100%; padding:8px; margin-top:6px; border:1px solid #ddd; border-radius:6px }
+.form-actions { display:flex; gap:8px; align-items:center }
+button { background:#0b5cff; color:white; border:0; padding:10px 14px; border-radius:8px; cursor:pointer }
+button.danger, .btn.danger { background:#ef4444 }
+.btn { display:inline-block; padding:8px 10px; border-radius:6px; text-decoration:none; background:#e5e7eb; color:#111 }
+.muted { color:#666 }
+.posts .post-card { border-top:1px solid #f0f0f0; padding:12px 0 }
+.post-meta { display:flex; justify-content:space-between; align-items:center }
+.post-meta .title { font-size:1.05rem }
+.post-body p { margin:8px 0 }
+.post-footer { display:flex; justify-content:space-between; align-items:center; gap:8px }
+.post-actions { display:flex; gap:8px }
+.category { font-size:0.8rem; background:#eef2ff; padding:4px 8px; border-radius:999px }
+.footer { text-align:center; padding:12px; color:#666 }
+
+@media (max-width:600px) {
+  .form-actions { flex-direction:column; align-items:stretch }
+  .post-footer { flex-direction:column; align-items:flex-start }
+}
